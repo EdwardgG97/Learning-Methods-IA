@@ -39,17 +39,37 @@ class DataGenerator:
         self.fake = Faker('es_ES')
     
     def generar_estaciones(self):
-        """Genera datos sintéticos de estaciones de transporte."""
-        # Generar ubicaciones aleatorias alrededor del centro
+        """Genera datos sintéticos de estaciones de transporte con distribución más realista."""
         lats, lons = [], []
-        for _ in range(self.n_estaciones):
-            # Generar punto aleatorio dentro de un círculo
-            r = self.radio_km * np.sqrt(np.random.random())
-            theta = np.random.random() * 2 * np.pi
+        
+        # Definir algunos puntos de interés (centro, norte, sur, este, oeste)
+        puntos_interes = [
+            self.centro,  # Centro
+            (self.centro[0] + 0.05, self.centro[1]),  # Norte
+            (self.centro[0] - 0.05, self.centro[1]),  # Sur
+            (self.centro[0], self.centro[1] + 0.05),  # Este
+            (self.centro[0], self.centro[1] - 0.05),  # Oeste
+        ]
+        
+        # Distribuir las estaciones entre los puntos de interés
+        for i in range(self.n_estaciones):
+            # Elegir un punto de interés al azar
+            punto_elegido = puntos_interes[i % len(puntos_interes)]
             
-            # Convertir a grados decimales (aproximadamente)
-            lat = self.centro[0] + (r / 111) * np.cos(theta)
-            lon = self.centro[1] + (r / 111) * np.cos(theta) / np.cos(np.radians(self.centro[0]))
+            # Generar desviación aleatoria (más concentrada cerca del punto de interés)
+            desviacion = np.random.normal(0, 0.02)  # Aprox. 2km de desviación estándar
+            
+            # Aplicar desviación a latitud y longitud
+            lat = punto_elegido[0] + desviacion * np.random.normal(0, 1)
+            lon = punto_elegido[1] + desviacion * np.random.normal(0, 1)
+            
+            # Asegurar que no nos salgamos del radio máximo
+            distancia = geodesic(self.centro, (lat, lon)).km
+            if distancia > self.radio_km:
+                # Si nos salimos, normalizar al radio máximo
+                factor = self.radio_km / distancia
+                lat = self.centro[0] + (lat - self.centro[0]) * factor
+                lon = self.centro[1] + (lon - self.centro[1]) * factor
             
             lats.append(lat)
             lons.append(lon)
