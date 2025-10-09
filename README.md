@@ -7,10 +7,8 @@ Este proyecto implementa un modelo de Machine Learning para agrupar estaciones d
 ```
 Learning-Methods-IA/
 ├── data/                    # Datos del proyecto
-│   ├── raw/                # Datos sin procesar
 │   └── processed/          # Datos procesados
 ├── models/                 # Modelos entrenados
-├── notebooks/              # Jupyter notebooks para análisis
 ├── reports/                # Reportes y visualizaciones
 │   └── figures/            # Gráficos generados
 ├── src/                    # Código fuente
