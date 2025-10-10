@@ -260,13 +260,18 @@ class TransporteClustering:
         """
         plt.figure(figsize=(14, 10))
         
+        # Calcular tamaños normalizados (escala 10-210)
+        min_pasajeros = df['pasajeros_diarios'].min()
+        max_pasajeros = df['pasajeros_diarios'].max()
+        sizes = 10 + 200 * (df['pasajeros_diarios'] - min_pasajeros) / (max_pasajeros - min_pasajeros)
+        
         # Gráfico de dispersión 2D
         scatter = plt.scatter(
             df['longitud'], 
             df['latitud'], 
             c=etiquetas, 
             cmap='viridis',
-            s=df['pasajeros_diarios']/100,  # Tamaño según número de pasajeros
+            s=sizes,  # Tamaño normalizado según número de pasajeros
             alpha=0.7
         )
         
@@ -275,11 +280,15 @@ class TransporteClustering:
         plt.xlabel('Longitud', fontsize=12)
         plt.ylabel('Latitud', fontsize=12)
         
-        # Leyenda para los tamaños
-        sizes = [1000, 5000, 10000, 15000]
-        for size in sizes:
-            plt.scatter([], [], c='gray', alpha=0.6, s=size/100,
-                      label=f'{size} pasajeros')
+        # Leyenda para los tamaños (mostrando valores reales)
+        legend_sizes = [df['pasajeros_diarios'].min(), 
+                       df['pasajeros_diarios'].median(), 
+                       df['pasajeros_diarios'].max()]
+        
+        for size in legend_sizes:
+            plt.scatter([], [], c='gray', alpha=0.6, 
+                      s=10 + 200 * (size - min_pasajeros) / (max_pasajeros - min_pasajeros),
+                      label=f'{int(size):,} pasajeros'.replace(',', '.'))
         
         plt.legend(scatterpoints=1, frameon=True, labelspacing=1.5, title='Número de Pasajeros')
         plt.colorbar(label='Cluster')

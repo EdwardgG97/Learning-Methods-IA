@@ -11,10 +11,6 @@ Learning-Methods-IA/
 ├── models/                 # Modelos entrenados
 ├── reports/                # Reportes y visualizaciones
 │   └── figures/            # Gráficos generados
-├── src/                    # Código fuente
-│   ├── data/               # Scripts para procesamiento de datos
-│   ├── features/           # Ingeniería de características
-│   └── models/             # Modelos de ML
 ├── main.py                 # Script principal
 ├── requirements.txt        # Dependencias
 └── README.md               # Este archivo
